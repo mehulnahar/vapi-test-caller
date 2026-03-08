@@ -15,310 +15,223 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 32px 16px 48px;
+      padding: 32px 16px 64px;
     }
 
     /* ── Header ── */
-    .header {
-      text-align: center;
-      margin-bottom: 28px;
+    .header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.25);
+      border-radius: 20px; padding: 4px 12px;
+      font-size: .72rem; font-weight: 600; color: #10b981;
+      letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px;
     }
-    .header .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #10b981;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .header h1 {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-    .header p {
-      color: #5a6a8a;
-      font-size: 0.85rem;
-      margin-top: 5px;
-    }
+    .header h1 { font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+    .header p  { color: #5a6a8a; font-size: .85rem; margin-top: 5px; }
 
-    /* ── Phone Card ── */
+    /* ── Tabs ── */
+    .tabs {
+      display: flex; gap: 6px; margin-bottom: 20px;
+      background: #0f1526; border: 1px solid #1b2440;
+      border-radius: 14px; padding: 5px;
+    }
+    .tab-btn {
+      flex: 1; padding: 9px 20px; border: none; border-radius: 10px;
+      cursor: pointer; font-size: .85rem; font-weight: 600;
+      color: #5a6a8a; background: transparent;
+      transition: all .2s; white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #1a2540; color: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.3);
+    }
+    .tab-btn:hover:not(.active) { color: #9ab0d0; }
+
+    /* ── Card shared ── */
     .card {
-      background: #0f1526;
-      border: 1px solid #1b2440;
-      border-radius: 24px;
-      padding: 32px 28px 28px;
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      background: #0f1526; border: 1px solid #1b2440;
+      border-radius: 24px; padding: 28px 24px;
+      width: 100%; max-width: 460px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.5);
     }
 
-    /* Avatar */
-    .avatar-wrap {
-      position: relative;
-      width: 88px;
-      margin: 0 auto 18px;
-    }
+    /* ── Avatar ── */
+    .avatar-wrap { position: relative; width: 80px; margin: 0 auto 16px; }
     .avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #0d9e75, #065a44);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.4rem;
-      border: 3px solid #1a9e7a;
-      transition: box-shadow 0.3s;
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg,#0d9e75,#065a44);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem; border: 3px solid #1a9e7a; transition: box-shadow .3s;
     }
-    .avatar.ringing {
-      animation: avatarPulse 1.4s ease-in-out infinite;
-    }
+    .avatar.ringing { animation: avatarPulse 1.4s ease-in-out infinite; }
     @keyframes avatarPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
-      60%       { box-shadow: 0 0 0 22px rgba(16,185,129,0); }
+      0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.5); }
+      60%     { box-shadow: 0 0 0 20px rgba(16,185,129,0); }
     }
     .online-dot {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #6b7a99;
-      border: 2px solid #0f1526;
-      transition: background 0.3s;
+      position: absolute; bottom: 3px; right: 3px;
+      width: 13px; height: 13px; border-radius: 50%;
+      background: #6b7a99; border: 2px solid #0f1526; transition: background .3s;
     }
     .online-dot.live { background: #10b981; animation: blinkDot 1.2s infinite; }
-    @keyframes blinkDot { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    @keyframes blinkDot { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .jenny-name  { font-size: 1.15rem; font-weight: 700; color: #fff; text-align: center; }
+    .jenny-title { font-size: .76rem; color: #5a6a8a; margin-top: 3px; text-align: center; }
 
-    .jenny-name  { font-size: 1.2rem; font-weight: 700; color: #fff; }
-    .jenny-title { font-size: 0.78rem; color: #5a6a8a; margin-top: 3px; }
-
-    /* Status pill */
+    /* ── Status pill ── */
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #131c30;
-      border: 1px solid #1e2e4a;
-      border-radius: 20px;
-      padding: 5px 14px;
-      font-size: 0.78rem;
-      color: #7a8baa;
-      margin-top: 14px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #131c30; border: 1px solid #1e2e4a;
+      border-radius: 20px; padding: 5px 14px;
+      font-size: .78rem; color: #7a8baa; margin-top: 12px;
     }
-    .status-pill.active { color: #10b981; border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.08); }
-    .status-pill.error  { color: #f87171; border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.08); }
+    .status-pill.active { color:#10b981; border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.08); }
+    .status-pill.error  { color:#f87171; border-color:rgba(248,113,113,.3); background:rgba(248,113,113,.08); }
+    .status-wrap { text-align: center; }
 
-    /* Waveform */
+    /* ── Waveform ── */
     .waveform {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      height: 44px;
-      margin: 18px 0 10px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3px; height: 40px; margin: 14px 0 8px;
     }
-    .bar {
-      width: 3px;
-      border-radius: 3px;
-      background: #1e2e4a;
-      height: 4px;
-      transition: height 0.08s ease, background 0.3s;
-    }
-    .waveform.speaking .bar {
-      background: #10b981;
-      animation: waveAnim 0.9s ease-in-out infinite;
-    }
-    .waveform.speaking .bar:nth-child(1)  { animation-delay: 0.00s; }
-    .waveform.speaking .bar:nth-child(2)  { animation-delay: 0.07s; }
-    .waveform.speaking .bar:nth-child(3)  { animation-delay: 0.14s; }
-    .waveform.speaking .bar:nth-child(4)  { animation-delay: 0.21s; }
-    .waveform.speaking .bar:nth-child(5)  { animation-delay: 0.28s; }
-    .waveform.speaking .bar:nth-child(6)  { animation-delay: 0.35s; }
-    .waveform.speaking .bar:nth-child(7)  { animation-delay: 0.28s; }
-    .waveform.speaking .bar:nth-child(8)  { animation-delay: 0.21s; }
-    .waveform.speaking .bar:nth-child(9)  { animation-delay: 0.14s; }
-    .waveform.speaking .bar:nth-child(10) { animation-delay: 0.07s; }
-    .waveform.speaking .bar:nth-child(11) { animation-delay: 0.00s; }
-    @keyframes waveAnim {
-      0%, 100% { height: 4px; }
-      50%       { height: 28px; }
-    }
+    .bar { width: 3px; border-radius: 3px; background: #1e2e4a; height: 4px; transition: height .08s ease, background .3s; }
+    .waveform.speaking .bar { background: #10b981; animation: waveAnim .9s ease-in-out infinite; }
+    .waveform.speaking .bar:nth-child(1)  { animation-delay:.00s; }
+    .waveform.speaking .bar:nth-child(2)  { animation-delay:.07s; }
+    .waveform.speaking .bar:nth-child(3)  { animation-delay:.14s; }
+    .waveform.speaking .bar:nth-child(4)  { animation-delay:.21s; }
+    .waveform.speaking .bar:nth-child(5)  { animation-delay:.28s; }
+    .waveform.speaking .bar:nth-child(6)  { animation-delay:.35s; }
+    .waveform.speaking .bar:nth-child(7)  { animation-delay:.28s; }
+    .waveform.speaking .bar:nth-child(8)  { animation-delay:.21s; }
+    .waveform.speaking .bar:nth-child(9)  { animation-delay:.14s; }
+    .waveform.speaking .bar:nth-child(10) { animation-delay:.07s; }
+    .waveform.speaking .bar:nth-child(11) { animation-delay:.00s; }
+    @keyframes waveAnim { 0%,100%{height:4px} 50%{height:26px} }
 
-    /* Timer */
     .timer {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #10b981;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.05em;
-      display: none;
-      margin-bottom: 4px;
+      font-size: 1.5rem; font-weight: 700; color: #10b981;
+      font-variant-numeric: tabular-nums; letter-spacing: .05em;
+      display: none; text-align: center; margin-bottom: 4px;
     }
 
-    /* Live transcript box */
+    /* ── Live transcript ── */
     .live-box {
-      background: #0a1020;
-      border: 1px solid #16213a;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin: 12px 0;
-      min-height: 72px;
-      max-height: 150px;
-      overflow-y: auto;
-      text-align: left;
-      display: none;
+      background: #0a1020; border: 1px solid #16213a;
+      border-radius: 10px; padding: 10px 12px;
+      margin: 10px 0; min-height: 64px; max-height: 140px;
+      overflow-y: auto; text-align: left; display: none;
     }
-    .t-line {
-      font-size: 0.78rem;
-      line-height: 1.55;
-      padding: 2px 0;
-    }
+    .t-line { font-size: .77rem; line-height: 1.55; padding: 2px 0; }
     .t-line.user      { color: #90a4c8; }
     .t-line.assistant { color: #c8f0d8; }
     .t-line .role     { font-weight: 600; margin-right: 4px; }
     .t-line.user .role      { color: #5a6a8a; }
     .t-line.assistant .role { color: #10b981; }
 
-    /* Call button */
-    .btn-row { margin-top: 18px; }
+    /* ── Browser call button ── */
+    .btn-row { margin-top: 16px; text-align: center; }
     .call-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      font-size: 1.9rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-      transition: transform 0.12s ease, box-shadow 0.2s;
-      outline: none;
+      width: 68px; height: 68px; border-radius: 50%; border: none;
+      cursor: pointer; font-size: 1.8rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: transform .12s ease, box-shadow .2s; outline: none;
     }
     .call-btn:hover  { transform: scale(1.07); }
-    .call-btn:active { transform: scale(0.95); }
-    .call-btn.start {
-      background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 6px 24px rgba(16,185,129,0.4);
-    }
-    .call-btn.end {
-      background: linear-gradient(135deg, #ef4444, #b91c1c);
-      box-shadow: 0 6px 24px rgba(239,68,68,0.4);
-    }
-    .btn-label { font-size: 0.75rem; color: #4a5a78; margin-top: 9px; }
+    .call-btn:active { transform: scale(.95); }
+    .call-btn.start { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 6px 22px rgba(16,185,129,.4); }
+    .call-btn.end   { background: linear-gradient(135deg,#ef4444,#b91c1c); box-shadow: 0 6px 22px rgba(239,68,68,.4); }
+    .btn-label { font-size: .74rem; color: #4a5a78; margin-top: 8px; }
 
-    /* ── Results Card ── */
+    /* ── Phone call form ── */
+    .form-section { display: none; }
+    .form-section.active { display: block; }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: .74rem; font-weight: 600;
+      color: #7a8baa; text-transform: uppercase; letter-spacing: .06em;
+      margin-bottom: 6px;
+    }
+    .field select, .field input[type="text"], .field input[type="tel"] {
+      width: 100%; background: #0a1020; border: 1px solid #1e2e4a;
+      border-radius: 10px; padding: 11px 14px;
+      color: #dce4f5; font-size: .9rem; outline: none;
+      transition: border-color .2s;
+      -webkit-appearance: none;
+    }
+    .field select:focus, .field input:focus { border-color: #10b981; }
+    .field select option { background: #0a1020; }
+    .field .hint { font-size: .72rem; color: #4a5a78; margin-top: 5px; }
+
+    .phone-btn {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg,#10b981,#059669);
+      color: #fff; font-size: .95rem; font-weight: 700;
+      cursor: pointer; margin-top: 4px;
+      box-shadow: 0 4px 16px rgba(16,185,129,.3);
+      transition: transform .12s, box-shadow .2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .phone-btn:hover  { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(16,185,129,.4); }
+    .phone-btn:active { transform: translateY(0); }
+    .phone-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .phone-btn.end-call { background: linear-gradient(135deg,#ef4444,#b91c1c); box-shadow: 0 4px 16px rgba(239,68,68,.3); }
+
+    /* Call status for phone call mode */
+    .call-status-box {
+      background: #0a1020; border: 1px solid #16213a;
+      border-radius: 10px; padding: 14px; margin-top: 14px;
+      display: none; text-align: center;
+    }
+    .call-status-box .cs-label { font-size: .72rem; color: #5a6a8a; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+    .call-status-box .cs-value { font-size: .95rem; font-weight: 600; color: #10b981; }
+    .call-status-box .cs-id    { font-size: .68rem; color: #4a5a78; margin-top: 4px; word-break: break-all; }
+
+    /* ── Results card ── */
     .results {
-      background: #0f1526;
-      border: 1px solid #1b2440;
-      border-radius: 20px;
-      padding: 24px;
-      width: 100%;
-      max-width: 420px;
-      margin-top: 20px;
-      display: none;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      background: #0f1526; border: 1px solid #1b2440;
+      border-radius: 20px; padding: 22px;
+      width: 100%; max-width: 460px;
+      margin-top: 18px; display: none;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
     }
-    .results-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .results-header h3 {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #7a8baa;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-    }
+    .results-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .results-header h3 { font-size: .78rem; font-weight: 700; color: #7a8baa; text-transform: uppercase; letter-spacing: .07em; }
 
-    /* Stats grid */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat {
-      background: #0a1020;
-      border: 1px solid #16213a;
-      border-radius: 10px;
-      padding: 12px 8px;
-      text-align: center;
-    }
-    .stat-val { font-size: 1.05rem; font-weight: 700; color: #fff; }
-    .stat-lbl { font-size: 0.68rem; color: #4a5a78; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 16px; }
+    .stat { background: #0a1020; border: 1px solid #16213a; border-radius: 10px; padding: 11px 8px; text-align: center; }
+    .stat-val { font-size: 1rem; font-weight: 700; color: #fff; }
+    .stat-lbl { font-size: .65rem; color: #4a5a78; margin-top: 3px; text-transform: uppercase; letter-spacing: .05em; }
 
-    /* Full transcript */
-    .transcript-wrap {
-      background: #0a1020;
-      border: 1px solid #16213a;
-      border-radius: 12px;
-      padding: 14px;
-      max-height: 280px;
-      overflow-y: auto;
-    }
-    .transcript-wrap h4 {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #4a5a78;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 12px;
-    }
-    .msg-item { margin-bottom: 10px; }
-    .msg-role-lbl { font-size: 0.72rem; font-weight: 700; display: block; margin-bottom: 2px; }
+    .transcript-wrap { background: #0a1020; border: 1px solid #16213a; border-radius: 10px; padding: 12px; max-height: 260px; overflow-y: auto; }
+    .transcript-wrap h4 { font-size: .7rem; font-weight: 600; color: #4a5a78; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+    .msg-item { margin-bottom: 9px; }
+    .msg-role-lbl { font-size: .7rem; font-weight: 700; display: block; margin-bottom: 2px; }
     .msg-item.user      .msg-role-lbl { color: #5a6a8a; }
     .msg-item.assistant .msg-role-lbl { color: #10b981; }
-    .msg-text { font-size: 0.82rem; line-height: 1.55; }
+    .msg-text { font-size: .8rem; line-height: 1.55; }
     .msg-item.user      .msg-text { color: #90a4c8; }
     .msg-item.assistant .msg-text { color: #c8f0d8; }
 
-    /* Recording link */
     .rec-link {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(16,185,129,0.08);
-      border: 1px solid rgba(16,185,129,0.2);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-top: 12px;
-      text-decoration: none;
-      color: #10b981;
-      font-size: 0.82rem;
-      font-weight: 500;
-      transition: background 0.2s;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(16,185,129,.08); border: 1px solid rgba(16,185,129,.2);
+      border-radius: 10px; padding: 11px 13px; margin-top: 10px;
+      text-decoration: none; color: #10b981; font-size: .82rem; font-weight: 500;
+      transition: background .2s;
     }
-    .rec-link:hover { background: rgba(16,185,129,0.14); }
+    .rec-link:hover { background: rgba(16,185,129,.14); }
 
     /* Spinner */
     .spinner {
-      display: inline-block;
-      width: 14px; height: 14px;
-      border: 2px solid #1b2440;
-      border-top-color: #10b981;
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      flex-shrink: 0;
+      display: inline-block; width: 13px; height: 13px;
+      border: 2px solid #1b2440; border-top-color: #10b981;
+      border-radius: 50%; animation: spin .75s linear infinite; flex-shrink: 0;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .empty-state { color: #4a5a78; font-size: 0.8rem; text-align: center; padding: 16px; }
+    .empty-state { color: #4a5a78; font-size: .8rem; text-align: center; padding: 14px; }
 
     /* Scrollbar */
     ::-webkit-scrollbar { width: 4px; }
@@ -332,11 +245,17 @@
   <div class="header">
     <div class="badge">🏥 MindCrew Technologies</div>
     <h1>AI Receptionist Tester</h1>
-    <p>Browser call · Jenny · Dr. Stefanides Office</p>
+    <p>Jenny · Dr. Stefanides Office</p>
   </div>
 
-  <!-- Phone Card -->
-  <div class="card">
+  <!-- Mode tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-browser" onclick="switchTab('browser')">🌐 Browser Call</button>
+    <button class="tab-btn" id="tab-phone" onclick="switchTab('phone')">📱 Phone Call</button>
+  </div>
+
+  <!-- ── BROWSER CALL CARD ── -->
+  <div class="card" id="section-browser">
     <div class="avatar-wrap">
       <div class="avatar" id="avatar">👩‍⚕️</div>
       <div class="online-dot" id="onlineDot"></div>
@@ -344,11 +263,12 @@
     <div class="jenny-name">Jenny</div>
     <div class="jenny-title">AI Medical Receptionist</div>
 
-    <div class="status-pill" id="statusPill">
-      <span id="statusText">Ready to call</span>
+    <div class="status-wrap">
+      <div class="status-pill" id="statusPill">
+        <span id="statusText">Ready to call</span>
+      </div>
     </div>
 
-    <!-- Waveform / Timer -->
     <div class="timer" id="timer">0:00</div>
     <div class="waveform" id="waveform">
       <div class="bar"></div><div class="bar"></div><div class="bar"></div>
@@ -357,17 +277,56 @@
       <div class="bar"></div><div class="bar"></div>
     </div>
 
-    <!-- Live Transcript -->
     <div class="live-box" id="liveBox"></div>
 
-    <!-- Call Button -->
     <div class="btn-row">
-      <button class="call-btn start" id="callBtn" onclick="toggleCall()">📞</button>
+      <button class="call-btn start" id="callBtn">📞</button>
       <div class="btn-label" id="btnLabel">Tap to call Jenny</div>
     </div>
   </div>
 
-  <!-- Results -->
+  <!-- ── PHONE CALL CARD ── -->
+  <div class="card" id="section-phone" style="display:none">
+    <div class="avatar-wrap">
+      <div class="avatar" id="phoneAvatar">👩‍⚕️</div>
+      <div class="online-dot" id="phoneOnlineDot"></div>
+    </div>
+    <div class="jenny-name">Jenny</div>
+    <div class="jenny-title">Outbound Call · Vapi REST API</div>
+
+    <div style="margin-top: 20px;">
+      <!-- From Number -->
+      <div class="field">
+        <label>📞 Calling From (Vapi Phone Number)</label>
+        <select id="fromNumber">
+          <option value="">Loading phone numbers…</option>
+        </select>
+        <div class="hint">The practice phone number Jenny will call from</div>
+      </div>
+
+      <!-- To Number -->
+      <div class="field">
+        <label>📲 Calling To (Patient / Test Number)</label>
+        <input type="tel" id="toNumber" placeholder="+1 (267) 805-2214"
+               value="+12678052214" />
+        <div class="hint">Number to call — include country code, e.g. +12125551234</div>
+      </div>
+
+      <!-- Initiate Call button -->
+      <button class="phone-btn" id="phoneCallBtn">
+        <span>📞</span> <span id="phoneBtnText">Initiate Call</span>
+      </button>
+
+      <!-- Active call status -->
+      <div class="call-status-box" id="callStatusBox">
+        <div class="cs-label">Call Status</div>
+        <div class="cs-value" id="csValue">queued</div>
+        <div class="cs-id" id="csId"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RESULTS CARD (shared) ── -->
   <div class="results" id="results">
     <div class="results-header">
       <span>📋</span>
@@ -383,31 +342,76 @@
 
     <div class="transcript-wrap">
       <h4>Transcript</h4>
-      <div id="fullTranscript"><div class="empty-state"><span class="spinner"></span> Fetching from server...</div></div>
+      <div id="fullTranscript"><div class="empty-state"><span class="spinner"></span> Waiting for transcript…</div></div>
     </div>
 
     <div id="recordingSection"></div>
   </div>
 
-  <!-- Vapi Web SDK -->
-  <script src="https://cdn.jsdelivr.net/npm/@vapi-ai/web@latest/dist/vapi.umd.cjs"></script>
-  <script>
-    const VAPI_PUBLIC_KEY = '0725b2dd-f1b6-47a8-b309-d1a30ee355c4';
-    const ASSISTANT_ID   = '1bb4bc33-1605-44ee-87a3-259bee1a50e9';
+  <script type="module">
+    // ── Import Vapi Web SDK via esm.sh (works in browsers without a bundler) ──
+    import Vapi from 'https://esm.sh/@vapi-ai/web';
 
-    let vapi = null;
-    let callActive = false;
+    // ── Config from server ────────────────────────────────────────────────────
+    let VAPI_PUBLIC_KEY = '';
+    let ASSISTANT_ID    = '';
+
+    async function loadConfig() {
+      try {
+        const cfg = await fetch('/api/config').then(r => r.json());
+        VAPI_PUBLIC_KEY = cfg.vapiPublicKey;
+        ASSISTANT_ID    = cfg.assistantId;
+      } catch (e) {
+        console.error('Failed to load config:', e);
+      }
+    }
+
+    // ── Load Vapi phone numbers for dropdown ──────────────────────────────────
+    async function loadPhoneNumbers() {
+      try {
+        const nums = await fetch('/api/vapi/phone-numbers').then(r => r.json());
+        const sel  = document.getElementById('fromNumber');
+        sel.innerHTML = '';
+        if (Array.isArray(nums) && nums.length > 0) {
+          nums.forEach(n => {
+            const opt  = document.createElement('option');
+            opt.value  = n.id;
+            const label = n.number || n.phoneNumber || n.id;
+            const name  = n.name ? ` (${n.name})` : '';
+            opt.textContent = `${label}${name}`;
+            sel.appendChild(opt);
+          });
+        } else {
+          sel.innerHTML = '<option value="">No phone numbers found</option>';
+        }
+      } catch (e) {
+        document.getElementById('fromNumber').innerHTML =
+          '<option value="">Error loading numbers</option>';
+      }
+    }
+
+    // ── Tab switching ─────────────────────────────────────────────────────────
+    window.switchTab = function(tab) {
+      document.getElementById('section-browser').style.display = tab === 'browser' ? '' : 'none';
+      document.getElementById('section-phone').style.display   = tab === 'phone'   ? '' : 'none';
+      document.getElementById('tab-browser').classList.toggle('active', tab === 'browser');
+      document.getElementById('tab-phone').classList.toggle('active',   tab === 'phone');
+    };
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // BROWSER CALL MODE
+    // ═══════════════════════════════════════════════════════════════════════════
+    let vapi          = null;
+    let callActive    = false;
     let timerInterval = null;
-    let timerSec = 0;
-    let liveMessages = [];   // {role, text}
-    let callEndedAt = null;
+    let timerSec      = 0;
+    let liveMessages  = [];
 
-    // ── UI helpers ───────────────────────────────────────────────
     function setStatus(text, type = 'idle') {
       const pill = document.getElementById('statusPill');
       const span = document.getElementById('statusText');
       span.textContent = text;
-      pill.className = 'status-pill' + (type === 'active' ? ' active' : type === 'error' ? ' error' : '');
+      pill.className = 'status-pill' + (type==='active' ? ' active' : type==='error' ? ' error' : '');
     }
 
     function startTimer() {
@@ -424,21 +428,17 @@
 
     function addLiveLine(role, text) {
       liveMessages.push({ role, text });
-      const box = document.getElementById('liveBox');
+      const box  = document.getElementById('liveBox');
       const line = document.createElement('div');
       line.className = `t-line ${role}`;
-      line.innerHTML = `<span class="role">${role === 'assistant' ? 'Jenny' : 'You'}:</span>${escHtml(text)}`;
+      line.innerHTML = `<span class="role">${role === 'assistant' ? 'Jenny' : 'You'}:</span>${esc(text)}`;
       box.appendChild(line);
       box.scrollTop = box.scrollHeight;
     }
 
-    function escHtml(s) {
-      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    }
-
     function setCallUI(active) {
-      const btn = document.getElementById('callBtn');
       callActive = active;
+      const btn = document.getElementById('callBtn');
       if (active) {
         btn.className = 'call-btn end';
         btn.textContent = '📵';
@@ -459,7 +459,6 @@
       }
     }
 
-    // ── Vapi setup ───────────────────────────────────────────────
     function initVapi() {
       vapi = new Vapi(VAPI_PUBLIC_KEY);
 
@@ -471,42 +470,35 @@
       vapi.on('call-end', () => {
         setCallUI(false);
         setStatus('Call ended');
-        callEndedAt = Date.now();
-        showResults();
+        showResults(liveMessages, timerSec);
       });
 
-      vapi.on('message', (msg) => {
-        // Final transcript lines
+      vapi.on('message', msg => {
         if (msg.type === 'transcript' && msg.transcriptType === 'final') {
           addLiveLine(msg.role, msg.transcript);
         }
       });
 
-      vapi.on('speech-start', () => {
-        document.getElementById('waveform').classList.add('speaking');
-      });
-      vapi.on('speech-end', () => {
+      vapi.on('volume-level', vol => {
         if (!callActive) return;
-        // keep speaking animation while call is active
-      });
-
-      vapi.on('volume-level', (vol) => {
-        if (!callActive) return;
-        document.querySelectorAll('.bar').forEach((bar) => {
-          const h = Math.max(4, Math.min(32, vol * 45 + Math.random() * 6));
+        document.querySelectorAll('#section-browser .bar').forEach(bar => {
+          const h = Math.max(4, Math.min(30, vol * 44 + Math.random() * 5));
           bar.style.height = h + 'px';
         });
       });
 
-      vapi.on('error', (err) => {
+      vapi.on('error', err => {
         console.error('Vapi error:', err);
         setStatus('Error: ' + (err.errorMsg || err.message || 'unknown'), 'error');
         setCallUI(false);
       });
     }
 
-    // ── Toggle call ──────────────────────────────────────────────
     async function toggleCall() {
+      if (!VAPI_PUBLIC_KEY) {
+        setStatus('Config not loaded yet, try again', 'error');
+        return;
+      }
       if (!vapi) initVapi();
 
       if (callActive) {
@@ -514,11 +506,9 @@
         return;
       }
 
-      // Reset state
       document.getElementById('liveBox').innerHTML = '';
       document.getElementById('results').style.display = 'none';
       liveMessages = [];
-      callEndedAt = null;
 
       setStatus('Connecting…', 'active');
       document.getElementById('onlineDot').classList.add('live');
@@ -535,72 +525,166 @@
       }
     }
 
-    // ── Show results after call ──────────────────────────────────
-    function showResults() {
+    document.getElementById('callBtn').addEventListener('click', toggleCall);
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // PHONE CALL MODE
+    // ═══════════════════════════════════════════════════════════════════════════
+    let activeCallId = null;
+    let callPollInterval = null;
+
+    async function initiatePhoneCall() {
+      const phoneNumberId = document.getElementById('fromNumber').value;
+      const toNumber      = document.getElementById('toNumber').value.trim();
+
+      if (!phoneNumberId) return alert('Please select a "Calling From" number');
+      if (!toNumber)      return alert('Please enter a "Calling To" number');
+      if (!ASSISTANT_ID)  return alert('Assistant ID not loaded yet, refresh the page');
+
+      const btn = document.getElementById('phoneCallBtn');
+      btn.disabled = true;
+      document.getElementById('phoneBtnText').textContent = 'Initiating…';
+
+      try {
+        const resp = await fetch('/api/call', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phoneNumberId, toNumber, assistantId: ASSISTANT_ID }),
+        });
+        const data = await resp.json();
+
+        if (data.error) throw new Error(data.error);
+
+        activeCallId = data.id;
+        document.getElementById('callStatusBox').style.display = 'block';
+        document.getElementById('csValue').textContent = data.status || 'queued';
+        document.getElementById('csId').textContent    = `Call ID: ${activeCallId}`;
+        document.getElementById('phoneAvatar').classList.add('ringing');
+        document.getElementById('phoneOnlineDot').classList.add('live');
+
+        // Change button to "End Call"
+        btn.disabled = false;
+        btn.classList.add('end-call');
+        document.getElementById('phoneBtnText').textContent = 'End Call';
+
+        // Poll call status
+        pollCallStatus(activeCallId);
+
+      } catch (e) {
+        console.error('Phone call error:', e);
+        alert('Error initiating call: ' + e.message);
+        btn.disabled = false;
+        document.getElementById('phoneBtnText').textContent = 'Initiate Call';
+      }
+    }
+
+    async function endPhoneCall() {
+      if (callPollInterval) clearInterval(callPollInterval);
+      const btn = document.getElementById('phoneCallBtn');
+      btn.classList.remove('end-call');
+      btn.disabled = false;
+      document.getElementById('phoneBtnText').textContent = 'Initiate Call';
+      document.getElementById('phoneAvatar').classList.remove('ringing');
+      document.getElementById('phoneOnlineDot').classList.remove('live');
+      document.getElementById('csValue').textContent = 'ended';
+      if (activeCallId) showResults([], 0, activeCallId);
+      activeCallId = null;
+    }
+
+    document.getElementById('phoneCallBtn').addEventListener('click', () => {
+      if (activeCallId) {
+        endPhoneCall();
+      } else {
+        initiatePhoneCall();
+      }
+    });
+
+    function pollCallStatus(callId) {
+      let polls = 0;
+      callPollInterval = setInterval(async () => {
+        polls++;
+        try {
+          const data = await fetch(`/api/call/${callId}`).then(r => r.json());
+          const status = data.status || 'unknown';
+          document.getElementById('csValue').textContent = status;
+
+          if (['ended','failed','no-answer','busy','cancelled'].includes(status) || polls > 60) {
+            clearInterval(callPollInterval);
+            endPhoneCallSilent();
+            showResults([], data.duration || 0, callId, data);
+          }
+        } catch (e) {
+          console.warn('Poll error:', e.message);
+        }
+      }, 3000);
+    }
+
+    function endPhoneCallSilent() {
+      const btn = document.getElementById('phoneCallBtn');
+      btn.classList.remove('end-call');
+      btn.disabled = false;
+      document.getElementById('phoneBtnText').textContent = 'Initiate Call';
+      document.getElementById('phoneAvatar').classList.remove('ringing');
+      document.getElementById('phoneOnlineDot').classList.remove('live');
+      activeCallId = null;
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // RESULTS (shared for both modes)
+    // ═══════════════════════════════════════════════════════════════════════════
+    async function showResults(localMsgs, duration, callId = null, callData = null) {
       const el = document.getElementById('results');
       el.style.display = 'block';
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('resultSpinner').style.display = '';
+      document.getElementById('sDuration').textContent = duration ? `${duration}s` : '—';
+      document.getElementById('sStatus').textContent = 'ended';
+      document.getElementById('sCost').textContent = '—';
+      document.getElementById('fullTranscript').innerHTML = '<div class="empty-state"><span class="spinner"></span> Fetching from server…</div>';
+      document.getElementById('recordingSection').innerHTML = '';
 
-      // Show live transcript immediately
-      renderTranscript(liveMessages);
+      // If we already have call data (phone call), fill in immediately
+      if (callData) applyCallData(callData, duration);
 
-      // Fetch from backend (retry up to 5×, 3s apart)
-      fetchWithRetry(5, 3000);
-    }
+      // Show local live transcript first (browser call)
+      if (localMsgs && localMsgs.length > 0) renderTranscript(localMsgs);
 
-    async function fetchWithRetry(retries, delay) {
-      for (let i = 0; i < retries; i++) {
-        await sleep(delay);
+      // Fetch backend calls with retry
+      for (let i = 0; i < 6; i++) {
+        await sleep(3000);
         try {
           const resp = await fetch('/api/latest-calls');
           if (!resp.ok) continue;
           const data = await resp.json();
           const calls = data.calls || [];
           if (calls.length > 0) {
-            const latest = calls[0];
-
-            // Stats
-            const dur = latest.duration_seconds;
-            document.getElementById('sDuration').textContent = dur ? `${dur}s` : `${timerSec}s`;
-            document.getElementById('sStatus').textContent   = latest.status || 'ended';
-            document.getElementById('sCost').textContent     = latest.cost
-              ? `$${parseFloat(latest.cost).toFixed(3)}` : '—';
-
-            // Transcript from backend
-            if (latest.transcript) {
-              renderBackendTranscript(latest.transcript);
-            }
-
-            // Recording
-            if (latest.recording_url) {
-              document.getElementById('recordingSection').innerHTML =
-                `<a href="${latest.recording_url}" target="_blank" class="rec-link">
-                   🎙️ &nbsp;Listen to Recording
-                 </a>`;
-            }
+            applyCallData(calls[0], duration);
+            document.getElementById('resultSpinner').style.display = 'none';
+            return;
           }
-
-          document.getElementById('resultSpinner').style.display = 'none';
-          return;
-        } catch (e) {
-          console.warn('Fetch attempt', i+1, 'failed:', e.message);
-        }
+        } catch (e) { /* retry */ }
       }
       document.getElementById('resultSpinner').style.display = 'none';
     }
 
-    function renderTranscript(messages) {
-      const el = document.getElementById('fullTranscript');
-      if (!messages || messages.length === 0) {
-        el.innerHTML = '<div class="empty-state">No transcript captured</div>';
-        return;
+    function applyCallData(c, fallbackDur) {
+      const dur = c.duration_seconds || c.duration || fallbackDur;
+      document.getElementById('sDuration').textContent = dur ? `${dur}s` : '—';
+      document.getElementById('sStatus').textContent   = c.status || 'ended';
+      document.getElementById('sCost').textContent     = c.cost ? `$${parseFloat(c.cost).toFixed(3)}` : '—';
+      if (c.transcript) renderBackendTranscript(c.transcript);
+      if (c.recording_url) {
+        document.getElementById('recordingSection').innerHTML =
+          `<a href="${c.recording_url}" target="_blank" class="rec-link">🎙️ &nbsp;Listen to Recording</a>`;
       }
-      el.innerHTML = messages.map(m => `
+    }
+
+    function renderTranscript(messages) {
+      document.getElementById('fullTranscript').innerHTML = messages.map(m => `
         <div class="msg-item ${m.role === 'assistant' ? 'assistant' : 'user'}">
           <span class="msg-role-lbl">${m.role === 'assistant' ? 'Jenny' : 'You'}</span>
-          <div class="msg-text">${escHtml(m.text)}</div>
-        </div>
-      `).join('');
+          <div class="msg-text">${esc(m.text)}</div>
+        </div>`).join('');
     }
 
     function renderBackendTranscript(transcript) {
@@ -611,19 +695,22 @@
         el.innerHTML = arr.map(m => {
           const role = m.role === 'assistant' ? 'assistant' : 'user';
           const text = m.message || m.text || m.content || '';
-          return `
-            <div class="msg-item ${role}">
-              <span class="msg-role-lbl">${role === 'assistant' ? 'Jenny' : 'You'}</span>
-              <div class="msg-text">${escHtml(String(text))}</div>
-            </div>`;
+          return `<div class="msg-item ${role}">
+            <span class="msg-role-lbl">${role === 'assistant' ? 'Jenny' : 'Caller'}</span>
+            <div class="msg-text">${esc(String(text))}</div>
+          </div>`;
         }).join('');
       } catch {
-        // transcript is a plain string
-        el.innerHTML = `<div style="color:#90a4c8;font-size:0.8rem;white-space:pre-wrap;line-height:1.6">${escHtml(String(transcript))}</div>`;
+        el.innerHTML = `<div style="color:#90a4c8;font-size:.8rem;white-space:pre-wrap;line-height:1.6">${esc(String(transcript))}</div>`;
       }
     }
 
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
     function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+    // ── Init ──────────────────────────────────────────────────────────────────
+    await loadConfig();
+    await loadPhoneNumbers();
   </script>
 </body>
 </html>
